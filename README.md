@@ -59,6 +59,9 @@ Link Deploy:
 
 ## 📚 Dokumentasi API
 
+| Method | Endpoint | Keterangan | Auth | Role |
+|---|---|---|---|---|
+| GET | `/api/status` | Cek layanan | Tidak | - |
 | GET | `/api/alat-musik` | Daftar alat musik (pagination, `cari`, `jenis`) | Ya | semua |
 | GET | `/api/alat-musik/:id` | Detail alat musik | Ya | semua |
 | POST | `/api/alat-musik` | Tambah alat musik | Ya | admin |
