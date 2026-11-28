@@ -1,0 +1,89 @@
+# RuangBunyi
+> Manajemen koleksi dan peminjaman alat musik untuk komunitas band/sanggar
+
+---
+
+## 📌 Informasi Kelompok
+- **Nomor Kelompok:** Kelompok 2
+- **Shift Praktikum:** Shift D
+
+---
+
+## 👥 Anggota Kelompok
+
+| No | Nama Lengkap | NIM | Shift Awal | Shift Akhir | Jobdesk / Kontribusi | Link Video Penjelasan |
+|---|---|---|---|---|---|---|
+| 1 | Alma Maida Wirastuti | H1H024021 | Shift A | Shift D | CRUD Alat Musik | [YouTube](https://...) |
+| 2 | Ramadhanu Isnaera Ahnaf Wibawa | H1H024061 | [Shift Awal] | Shift D | Autentikasi & CRUD Anggota | [YouTube](https://...) |
+| 3 | Thufail Labib Asshidqi | H1H024037 | [Shift Awal] | Shift D | CRUD Peminjaman Alat | [YouTube](https://...) |
+
+---
+
+## 📖 Deskripsi Aplikasi
+RuangBunyi adalah aplikasi web untuk membantu komunitas band atau sanggar mengelola koleksi alat musik dan peminjamannya. Pencatatan peminjaman yang masih manual membuat sulit diketahui siapa yang sedang membawa alat, kapan harus kembali, dan apakah stok masih tersedia. Pada RuangBunyi, anggota mengajukan peminjaman alat dan memantau statusnya (diajukan, dipinjam, dikembalikan, atau ditolak), sedangkan admin sanggar mengelola data alat dan anggota serta memproses peminjaman. Target pengguna adalah pengurus dan anggota komunitas band atau sanggar seni.
+
+---
+
+## ⚙️ Penjelasan Teknis
+
+### 1. Teknologi (Tech Stack)
+- **Backend:** Go dan Fiber v3
+- **Frontend:** React (Vite) / JavaScript
+- **Database:** MySQL
+- **Library / Package:** GORM, go-playground/validator, golang-jwt/jwt v5, bcrypt, Axios
+
+### 2. Fitur Utama & Modul
+- **Autentikasi & Otorisasi:** Registrasi, login, profil, logout dengan JWT. Role `admin` dan `anggota`, dibatasi middleware role.
+- **Alat Musik:** CRUD data alat (jenis, kondisi, stok), pagination, dan pencarian berdasarkan jenis.
+- **Anggota:** CRUD data keanggotaan sanggar.
+- **Peminjaman Alat:** CRUD peminjaman dengan alur status `diajukan` → `dipinjam` → `dikembalikan` atau `ditolak`, serta filter berdasarkan status.
+
+### 3. Skema Data Singkat
+- `alat_musik` (1 : N) `peminjaman_alat`
+- `anggota` (1 : N) `peminjaman_alat`
+- `pengguna` (1 : 1) `anggota`
+
+---
+
+## 🌐 Deployment
+Link Deploy:
+
+**Akun Uji**
+
+| Role | Email | Kata Sandi |
+|---|---|---|
+| admin | [isi] | [isi] |
+| anggota | [isi] | [isi] |
+
+---
+
+## 📚 Dokumentasi API
+
+| Method | Endpoint | Keterangan | Auth | Role |
+|---|---|---|---|---|
+| POST | `/api/auth/login` | Login | Tidak | - |
+
+> Tabel akan dilengkapi sesuai endpoint yang sudah jadi.
+
+---
+
+## 🚀 Panduan Instalasi Lokal
+
+```bash
+# Clone repository
+git clone https://github.com/Allllme/Kelompok2-ShiftD-ResponsiPemweb2GoFiber.git
+cd Kelompok2-ShiftD-ResponsiPemweb2GoFiber
+
+# Backend
+cd backend
+cp .env.example .env
+# Isi koneksi database dan JWT_SECRET di file .env
+go mod download
+go run ./cmd/api
+
+# Frontend (terminal baru)
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
