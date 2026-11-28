@@ -30,7 +30,7 @@ func (r *AlatMusikRepo) Daftar(cari, jenis string, halaman, perHalaman int) ([]m
         return nil, 0, err
     }
 
-    var data []model.AlatMusik
+    data := []model.AlatMusik{}
     err := q.Order("id DESC").Limit(perHalaman).Offset((halaman - 1) * perHalaman).Find(&data).Error
     return data, total, err
 }
@@ -50,3 +50,4 @@ func (r *AlatMusikRepo) Ubah(a *model.AlatMusik) error { return r.db.Save(a).Err
 func (r *AlatMusikRepo) Hapus(id uint) error {
     return r.db.Delete(&model.AlatMusik{}, id).Error
 }
+
