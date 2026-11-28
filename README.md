@@ -67,6 +67,15 @@ Link Deploy:
 | POST | `/api/alat-musik` | Tambah alat musik | Ya | admin |
 | PUT | `/api/alat-musik/:id` | Ubah alat musik | Ya | admin |
 | DELETE | `/api/alat-musik/:id` | Hapus alat musik | Ya | admin |
+| POST | `/api/auth/registrasi` | Daftar akun baru (peran selalu `anggota`) | Tidak | - |
+| POST | `/api/auth/login` | Login, menghasilkan JWT | Tidak | - |
+| GET | `/api/auth/profil` | Profil akun yang login | Ya | semua |
+| POST | `/api/auth/logout` | Logout (token dihapus di frontend) | Ya | semua |
+| GET | `/api/anggota` | Daftar anggota (pagination, `cari`, `status`) | Ya | admin |
+| GET | `/api/anggota/:id` | Detail anggota | Ya | admin |
+| POST | `/api/anggota` | Tambah anggota | Ya | admin |
+| PUT | `/api/anggota/:id` | Ubah anggota | Ya | admin |
+| DELETE | `/api/anggota/:id` | Hapus anggota beserta akunnya | Ya | admin |
 
 > Tabel akan dilengkapi sesuai endpoint yang sudah jadi.
 
