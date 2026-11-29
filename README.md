@@ -13,7 +13,7 @@
 
 | No | Nama Lengkap | NIM | Shift Awal | Shift Akhir | Jobdesk / Kontribusi | Link Video Penjelasan |
 |---|---|---|---|---|---|---|
-| 1 | Alma Maida Wirastuti | H1H024021 | Shift A | Shift D | CRUD Alat Musik | [YouTube](https://...) |
+| 1 | Alma Maida Wirastuti | H1H024021 | Shift A | Shift D | CRUD Alat Musik | [YouTube](https://youtu.be/AsbPJ9V_3gs) |
 | 2 | Ramadhanu Isnaera Ahnaf Wibawa | H1H024061 | Shift C | Shift D | Autentikasi & CRUD Anggota | [YouTube](https://...) |
 | 3 | Thufail Labib Asshidqi | H1H024037 | Shift A | Shift D | CRUD Peminjaman Alat | [YouTube](https://...) |
 
@@ -29,8 +29,8 @@ RuangBunyi adalah aplikasi web untuk membantu komunitas band atau sanggar mengel
 ### 1. Teknologi (Tech Stack)
 - **Backend:** Go dan Fiber v3
 - **Frontend:** React (Vite) / JavaScript
-- **Database:** MySQL
-- **Library / Package:** GORM, go-playground/validator, golang-jwt/jwt v5, bcrypt, Axios
+- **Database:** MySQL (PostgreSQL didukung lewat `DB_DRIVER=postgres`)
+- **Library / Package:** GORM, go-playground/validator, golang-jwt/jwt v5, bcrypt, Axios, React Router
 
 ### 2. Fitur Utama & Modul
 - **Autentikasi & Otorisasi:** Registrasi, login, profil, logout dengan JWT. Role `admin` dan `anggota`, dibatasi middleware role.
@@ -43,17 +43,64 @@ RuangBunyi adalah aplikasi web untuk membantu komunitas band atau sanggar mengel
 - `anggota` (1 : N) `peminjaman_alat`
 - `pengguna` (1 : 1) `anggota`
 
+### 4. Ketentuan Teknis yang Dipenuhi
+- Minimal 3 CRUD (Alat Musik, Anggota, Peminjaman Alat) dengan relasi dan `Preload` pada data peminjaman.
+- Pagination, pencarian, dan filter pada daftar data.
+- Autentikasi JWT dengan masa berlaku token, password di-hash dengan bcrypt.
+- Dua role (`admin`, `anggota`). Akses di luar peran dijawab **403**, tanpa token dijawab **401**.
+- Validasi di server dengan go-playground/validator, galat dijawab **422** per field.
+- Middleware recover, logger, dan CORS.
+- Frontend: halaman login, registrasi, dan CRUD. Respons 401 mengalihkan ke halaman login, dan pesan validasi server ditampilkan di form.
+
+### 5. Format Respons API
+Sukses:
+```json
+{ "sukses": true, "data": [], "meta": { "halaman": 1, "per_halaman": 10, "total": 0, "total_halaman": 0 } }
+```
+Galat umum:
+```json
+{ "sukses": false, "pesan": "Anda belum login" }
+```
+Galat validasi (422):
+```json
+{ "sukses": false, "pesan": "Data tidak valid", "galat": [ { "field": "nama", "pesan": "nama wajib diisi" } ] }
+```
+
+| Kode | Arti |
+|---|---|
+| 200 / 201 | Berhasil / data dibuat |
+| 400 | Format permintaan atau ID tidak valid |
+| 401 | Belum login atau token tidak valid |
+| 403 | Peran tidak berwenang |
+| 404 | Data tidak ditemukan |
+| 409 | Konflik (mis. data masih dipakai relasi) |
+| 422 | Validasi gagal |
+
+### 6. Struktur Folder
+```
+.
+├── backend/                 # Go Fiber v3
+│   ├── cmd/api/             # titik masuk aplikasi
+│   └── internal/            # config, database, model, repository, handler, middleware, router, validasi, auth
+├── frontend/                # React (Vite)
+│   └── src/                 # api, components, pages
+├── Dockerfile
+└── README.md
+```
+
 ---
 
 ## 🌐 Deployment
-Link Deploy:
+Link Deploy: http://dd2.athafa.cloud/
+
+---
 
 **Akun Uji**
 
 | Role | Email | Kata Sandi |
 |---|---|---|
-| admin | [isi] | [isi] |
-| anggota | [isi] | [isi] |
+| admin | admin@ruangbunyi.test | Admin12345 |
+| anggota | anggota@ruangbunyi.test | Anggota12345 |
 
 ---
 
@@ -107,7 +154,9 @@ npm install
 npm run dev
 ```
 
-## Variabel Environment (backend/.env)
+Buka `http://localhost:5173`. Akun demo dibuat otomatis saat backend pertama kali jalan (lihat `SEED_*` di `.env`).
+
+### Variabel Environment (backend/.env)
 
 | Variabel | Keterangan | Contoh |
 |---|---|---|
@@ -123,7 +172,7 @@ npm run dev
 
 Berkas `.env` tidak ikut repository. Salin dari `.env.example`.
 
-## Build Produksi
+### Build Produksi
 
 ```bash
 cd frontend
