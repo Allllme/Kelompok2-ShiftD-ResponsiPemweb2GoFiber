@@ -106,3 +106,38 @@ cp .env.example .env
 npm install
 npm run dev
 ```
+
+## Variabel Environment (backend/.env)
+
+| Variabel | Keterangan | Contoh |
+|---|---|---|
+| `PORT` | Port server | `3000` |
+| `DB_DRIVER` | `mysql` (bawaan) atau `postgres` | `mysql` |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Koneksi database | `127.0.0.1`, `3306`, `root`, ..., `ruangbunyi` |
+| `DATABASE_URL` | Alternatif koneksi PostgreSQL (diutamakan bila diisi) | kosong |
+| `DB_SSLMODE` | Mode SSL PostgreSQL | `disable` |
+| `JWT_SECRET` | Teks acak minimal 32 karakter | wajib diisi |
+| `JWT_TTL_MENIT` | Masa berlaku token (menit) | `120` |
+| `FRONTEND_DIR` | Folder hasil build frontend | `../frontend/dist` |
+| `SEED_*` | Email dan kata sandi akun demo admin dan anggota | lihat `.env.example` |
+
+Berkas `.env` tidak ikut repository. Salin dari `.env.example`.
+
+## Build Produksi
+
+```bash
+cd frontend
+npm install
+npm run build        # menghasilkan frontend/dist
+
+cd ../backend
+go build -o bin/api ./cmd/api
+./bin/api            # melayani /api dan frontend dari satu port
+```
+
+Atau dengan Docker (berkas `Dockerfile` ada di root):
+
+```bash
+docker build -t ruangbunyi .
+docker run -p 3000:3000 --env-file backend/.env ruangbunyi
+```
