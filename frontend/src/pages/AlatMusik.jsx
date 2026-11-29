@@ -1,6 +1,7 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { daftarAlat, simpanAlat, hapusAlat } from '../api/alatMusik'
 import { uraikanGalat } from '../api/galat'
+import { adalahAdmin } from '../api/auth'
 
 const KOSONG = { nama: '', jenis: '', merek: '', kondisi: 'baik', stok: 0, keterangan: '' }
 const KONDISI = [
@@ -10,6 +11,7 @@ const KONDISI = [
 ]
 
 export default function AlatMusik() {
+  const admin = adalahAdmin()
   const [data, setData] = useState([])
   const [meta, setMeta] = useState(null)
   const [cariInput, setCariInput] = useState('')
@@ -122,7 +124,7 @@ export default function AlatMusik() {
     <section>
       <div className="judul">
         <h2>Alat Musik</h2>
-        <button onClick={bukaTambah}>+ Tambah Alat</button>
+        {admin && <button onClick={bukaTambah}>+ Tambah Alat</button>}
       </div>
 
       {sukses && <p className="info sukses">{sukses}</p>}
@@ -193,7 +195,7 @@ export default function AlatMusik() {
           <table>
             <thead>
               <tr>
-                <th>Nama</th><th>Jenis</th><th>Merek</th><th>Kondisi</th><th>Stok</th><th>Aksi</th>
+                <th>Nama</th><th>Jenis</th><th>Merek</th><th>Kondisi</th><th>Stok</th>{admin && <th>Aksi</th>}
               </tr>
             </thead>
             <tbody>
@@ -204,12 +206,12 @@ export default function AlatMusik() {
                   <td>{a.merek}</td>
                   <td>{a.kondisi.replace('_', ' ')}</td>
                   <td>{a.stok}</td>
-                  <td className="aksi">
+                  {admin && (<td className="aksi">
                     <button className="sekunder" onClick={() => bukaUbah(a)}>Ubah</button>
                     <button className="bahaya" onClick={() => hapus(a)} disabled={idDihapus === a.id}>
                       {idDihapus === a.id ? 'Menghapus...' : 'Hapus'}
                     </button>
-                  </td>
+                  </td>)}
                 </tr>
               ))}
             </tbody>

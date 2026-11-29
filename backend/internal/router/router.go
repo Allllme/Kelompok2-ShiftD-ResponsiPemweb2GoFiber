@@ -37,15 +37,13 @@ func Daftarkan(app *fiber.App, db *gorm.DB, cfg config.Konfigurasi) {
 	anggota.Delete("/:id", masuk, admin, anggotaHandler.Hapus)
 
 	// Alma : /api/alat-musik
-	// TODO Alma: middleware sudah tersedia. Ubah menjadi alat.Get("/", masuk, alatHandler.Daftar),
-	// lalu tambahkan "masuk, admin," SEBELUM handler pada Post, Put, Delete.
 	alatHandler := handler.NewAlatMusikHandler(repository.NewAlatMusikRepo(db))
 	alat := api.Group("/alat-musik")
 	alat.Get("/", masuk, alatHandler.Daftar)
-	alat.Get("/:id", alatHandler.Detail)
-	alat.Post("/", alatHandler.Buat)
-	alat.Put("/:id", alatHandler.Ubah)
-	alat.Delete("/:id", alatHandler.Hapus)
+	alat.Get("/:id", masuk, alatHandler.Detail)
+	alat.Post("/", masuk, admin, alatHandler.Buat)
+	alat.Put("/:id", masuk, admin, alatHandler.Ubah)
+	alat.Delete("/:id", masuk, admin, alatHandler.Hapus)
 
 	// TODO Thufail   : /api/peminjaman
 }
