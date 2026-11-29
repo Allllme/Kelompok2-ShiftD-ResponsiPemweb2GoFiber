@@ -14,7 +14,7 @@
 | No | Nama Lengkap | NIM | Shift Awal | Shift Akhir | Jobdesk / Kontribusi | Link Video Penjelasan |
 |---|---|---|---|---|---|---|
 | 1 | Alma Maida Wirastuti | H1H024021 | Shift A | Shift D | CRUD Alat Musik | [YouTube](https://...) |
-| 2 | Ramadhanu Isnaera Ahnaf Wibawa | H1H024061 | [Shift Awal] | Shift D | Autentikasi & CRUD Anggota | [YouTube](https://...) |
+| 2 | Ramadhanu Isnaera Ahnaf Wibawa | H1H024061 | [Shift C] | Shift D | Autentikasi & CRUD Anggota | [YouTube](https://...) |
 | 3 | Thufail Labib Asshidqi | H1H024037 | Shift A | Shift D | CRUD Peminjaman Alat | [YouTube](https://...) |
 
 ---
