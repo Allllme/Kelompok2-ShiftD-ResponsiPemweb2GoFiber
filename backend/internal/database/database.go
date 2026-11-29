@@ -26,9 +26,9 @@ func sambungMySQL(k config.Konfigurasi) (*gorm.DB, error) {
 // Migrasi membuat atau memperbarui tabel. Tambahkan model baru ke dalam daftar ini.
 func Migrasi(db *gorm.DB) error {
 	return db.AutoMigrate(
-		&model.AlatMusik{}, // Alma
-		&model.Pengguna{},  // Ramadhanu
-		&model.Anggota{},   // Ramadhanu
-		// &model.PeminjamanAlat{}, // Thufail
+		&model.AlatMusik{},      // Alma
+		&model.Pengguna{},       // Ramadhanu
+		&model.Anggota{},        // Ramadhanu
+		&model.PeminjamanAlat{}, // Thufail
 	)
 }

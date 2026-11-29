@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Registrasi from './pages/Registrasi'
 import AlatMusik from './pages/AlatMusik'
 import Anggota from './pages/Anggota'
+import Peminjaman from './pages/Peminjaman'
 
 export default function App() {
   return (
@@ -19,7 +20,7 @@ export default function App() {
           {/* Halaman yang butuh login. Alma dan Thufail menambah Route di dalam blok ini. */}
           <Route element={<RuteTerlindungi />}>
             <Route path="/alat-musik" element={<AlatMusik />} />
-            {/* Thufail: tambahkan <Route path="/peminjaman" element={<Peminjaman />} /> di sini */}
+            <Route path="/peminjaman" element={<Peminjaman />} />
           </Route>
 
           {/* Halaman khusus admin */}

@@ -22,6 +22,7 @@ export default function Bar() {
       <strong>RuangBunyi</strong>
       <nav>
         {masuk && <Link to="/alat-musik">Alat Musik</Link>}
+        {masuk && <Link to="/peminjaman">Peminjaman</Link>}
         {masuk && adalahAdmin() && <Link to="/anggota">Anggota</Link>}
       </nav>
       {masuk && (

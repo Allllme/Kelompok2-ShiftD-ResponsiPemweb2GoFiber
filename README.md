@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|---|
 | 1 | Alma Maida Wirastuti | H1H024021 | Shift A | Shift D | CRUD Alat Musik | [YouTube](https://...) |
 | 2 | Ramadhanu Isnaera Ahnaf Wibawa | H1H024061 | [Shift Awal] | Shift D | Autentikasi & CRUD Anggota | [YouTube](https://...) |
-| 3 | Thufail Labib Asshidqi | H1H024037 | [Shift Awal] | Shift D | CRUD Peminjaman Alat | [YouTube](https://...) |
+| 3 | Thufail Labib Asshidqi | H1H024037 | Shift A | Shift D | CRUD Peminjaman Alat | [YouTube](https://...) |
 
 ---
 
@@ -76,8 +76,13 @@ Link Deploy:
 | POST | `/api/anggota` | Tambah anggota | Ya | admin |
 | PUT | `/api/anggota/:id` | Ubah anggota | Ya | admin |
 | DELETE | `/api/anggota/:id` | Hapus anggota beserta akunnya | Ya | admin |
+| GET | `/api/peminjaman` | Daftar peminjaman (filter `status`, pagination) | Ya | semua |
+| GET | `/api/peminjaman/:id` | Detail peminjaman (anggota hanya miliknya) | Ya | semua |
+| POST | `/api/peminjaman` | Ajukan peminjaman alat | Ya | anggota |
+| PUT | `/api/peminjaman/:id` | Ubah pengajuan atau proses status | Ya | pemilik/admin |
+| DELETE | `/api/peminjaman/:id` | Hapus pengajuan (admin dapat menghapus selain yang sedang dipinjam) | Ya | pemilik/admin |
 
-> Tabel akan dilengkapi sesuai endpoint yang sudah jadi.
+>Anggota mengirim `alat_musik_id`, `jumlah`, dan `tanggal_rencana_kembali` (format `YYYY-MM-DD`) saat membuat atau mengubah pengajuan. Admin mengirim `status` saat memproses peminjaman: `dipinjam`, `ditolak`, atau `dikembalikan`. Persetujuan mengurangi stok alat dan pengembalian menambahnya kembali.
 
 ---
 

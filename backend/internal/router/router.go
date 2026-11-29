@@ -45,5 +45,12 @@ func Daftarkan(app *fiber.App, db *gorm.DB, cfg config.Konfigurasi) {
 	alat.Put("/:id", masuk, admin, alatHandler.Ubah)
 	alat.Delete("/:id", masuk, admin, alatHandler.Hapus)
 
-	// TODO Thufail   : /api/peminjaman
+	// TODOx Thufail : /api/peminjaman
+	peminjamanHandler := handler.NewPeminjamanAlatHandler(repository.NewPeminjamanAlatRepo(db))
+	peminjaman := api.Group("/peminjaman")
+	peminjaman.Get("/", masuk, peminjamanHandler.Daftar)
+	peminjaman.Get("/:id", masuk, peminjamanHandler.Detail)
+	peminjaman.Post("/", masuk, peminjamanHandler.Buat)
+	peminjaman.Put("/:id", masuk, peminjamanHandler.Ubah)
+	peminjaman.Delete("/:id", masuk, peminjamanHandler.Hapus)
 }
