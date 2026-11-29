@@ -1,4 +1,4 @@
-﻿package router
+package router
 
 import (
 	"github.com/gofiber/fiber/v3"
