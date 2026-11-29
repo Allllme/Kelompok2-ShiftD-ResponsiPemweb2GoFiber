@@ -15,6 +15,10 @@ type Konfigurasi struct {
 	DBPassword  string
 	DBName      string
 	JWTSecret   string
+	DBDriver    string
+	DatabaseURL string
+	DBSSLMode   string
+	FrontendDir string
 	JWTTTLMenit int // masa berlaku token (menit)
 
 	// Akun demo yang dibuat otomatis saat aplikasi pertama kali jalan (kosongkan untuk melewati).
@@ -49,6 +53,10 @@ func Muat() Konfigurasi {
 		DBPassword:  ambil("DB_PASSWORD", ""),
 		DBName:      ambil("DB_NAME", "ruangbunyi"),
 		JWTSecret:   ambil("JWT_SECRET", ""),
+		DBDriver:    ambil("DB_DRIVER", "mysql"),
+		DatabaseURL: ambil("DATABASE_URL", ""),
+		DBSSLMode:   ambil("DB_SSLMODE", "disable"),
+		FrontendDir: ambil("FRONTEND_DIR", "../frontend/dist"),
 		JWTTTLMenit: ttl,
 
 		SeedAdminEmail:      ambil("SEED_ADMIN_EMAIL", ""),

@@ -19,7 +19,7 @@ func (r *AlatMusikRepo) Daftar(cari, jenis string, halaman, perHalaman int) ([]m
 	q := r.db.Model(&model.AlatMusik{})
 	if cari != "" {
 		kata := "%" + cari + "%"
-		q = q.Where("nama LIKE ? OR merek LIKE ?", kata, kata)
+		q = q.Where("LOWER(nama) LIKE LOWER(?) OR LOWER(merek) LIKE LOWER(?)", kata, kata)
 	}
 	if jenis != "" {
 		q = q.Where("jenis = ?", jenis)

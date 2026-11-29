@@ -3,6 +3,10 @@ package main
 import (
 	"errors"
 	"log"
+	"os"
+	"path"
+	"path/filepath"
+	"strings"
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/gofiber/fiber/v3/middleware/cors"
@@ -28,6 +32,26 @@ func penangananGalat(c fiber.Ctx, err error) error {
 	return c.Status(kode).JSON(fiber.Map{"sukses": false, "pesan": pesan})
 }
 
+// sajikanFrontend menyajikan hasil build frontend. Berkas yang ada dikirim apa adanya,
+// jalur lain (mis. /alat-musik) dijawab index.html agar refresh halaman tidak 404.
+// Jalur /api yang tidak dikenal tetap dijawab 404 berformat JSON.
+func sajikanFrontend(dir string) fiber.Handler {
+	akar, err := filepath.Abs(dir)
+	if err != nil {
+		akar = dir
+	}
+	return func(c fiber.Ctx) error {
+		jalur := c.Path()
+		if jalur == "/api" || strings.HasPrefix(jalur, "/api/") {
+			return fiber.NewError(fiber.StatusNotFound, "Endpoint tidak ditemukan")
+		}
+		berkas := filepath.Join(akar, filepath.FromSlash(path.Clean("/"+jalur)))
+		if info, err := os.Stat(berkas); err == nil && !info.IsDir() {
+			return c.SendFile(berkas)
+		}
+		return c.SendFile(filepath.Join(akar, "index.html"))
+	}
+}
 func main() {
 	cfg := config.Muat()
 	if len(cfg.JWTSecret) < 32 {
@@ -51,6 +75,7 @@ func main() {
 	}))
 
 	router.Daftarkan(app, db, cfg)
+	app.Get("/*", sajikanFrontend(cfg.FrontendDir))
 
 	log.Fatal(app.Listen(":" + cfg.Port))
 }
