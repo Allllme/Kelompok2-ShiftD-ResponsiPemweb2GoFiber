@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|---|
 | 1 | Alma Maida Wirastuti | H1H024021 | Shift A | Shift D | CRUD Alat Musik | [YouTube](https://youtu.be/AsbPJ9V_3gs) |
 | 2 | Ramadhanu Isnaera Ahnaf Wibawa | H1H024061 | Shift C | Shift D | Autentikasi & CRUD Anggota | [YouTube](https://youtu.be/sxi7j3SRyQI) |
-| 3 | Thufail Labib Asshidqi | H1H024037 | Shift A | Shift D | CRUD Peminjaman Alat | [YouTube](https://...) |
+| 3 | Thufail Labib Asshidqi | H1H024037 | Shift A | Shift D | CRUD Peminjaman Alat | [YouTube](https://youtu.be/5NvFUQH8I3E) |
 
 ---
 
